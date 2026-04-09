@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Company Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body style="background-color: #FFFDD0;">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-primary px-4">
+    <span class="navbar-brand fw-bold">Company Dashboard</span>
+    <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+  </nav>
+
+  <div class="container mt-4">
+
+    <!-- Welcome -->
+    <div class="card p-3 mb-4 shadow-sm">
+      <h5>Welcome, {{ company.name }}</h5>
+    </div>
+
+    <!-- Drives Section -->
+    <div class="card p-3 shadow-sm">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5>Drives</h5>
+        <a href="/drive" class="btn btn-success btn-sm">Create Drive</a>
+      </div>
+
+      <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Drive Name</th>
+            <th>Job Title</th>
+            <th>Status</th>
+            <th>Action</th>
+            
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for d in drives %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ d[2] }}</td>
+            <td>{{ d[3] }}</td>
+
+            <!-- STATUS -->
+            <td>
+              {% if d[9] == 0 %}
+                <span class="badge bg-warning text-dark">Pending</span>
+              {% elif d[9] == 1 %}
+                <span class="badge bg-success">Approved</span>
+              {% elif d[9] == 2 %}
+                <span class="badge bg-danger">Closed</span>
+              {% else %}
+                <span class="badge bg-dark">Blacklisted</span>
+              {% endif %}
+            </td>
+
+            <!-- ACTION -->
+            <td>
+
+              {% if d[9] == 0 %}
+                
+                <a href="{{ url_for('close_drive', id=d[0]) }}" class="btn btn-danger btn-sm">
+                  Close
+                </a>
+
+
+              {% elif d[9] == 1 %}
+                <a href="{{ url_for('close_drive', id=d[0]) }}" class="btn btn-danger btn-sm">
+                  Close
+                </a>
+                <a href="/view_applicants/{{ d[0] }}" class="btn btn-primary btn-sm">
+                View Applicants
+                </a>
+
+              {% elif d[9] == 2 %}
+                
+                <a href="{{ url_for('update_drive', id=d[0]) }}" class="btn btn-primary btn-sm">
+                  Update
+                </a>
+
+              {% else %}
+                <span class="text-danger fw-bold">
+                  Blacklisted
+                </span>
+
+              {% endif %}
+
+            </td>
+
+          
+          </tr>
+          {% endfor %}
+        </tbody>
+
+      </table>
+    </div>
+
+

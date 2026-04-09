@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Drive Info</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body style="background-color: #FFFDD0;">
+
+  <div class="container mt-5">
+
+    <div class="card p-4 shadow-sm mx-auto" style="max-width: 600px;">
+
+      <h4 class="mb-3">{{ d[2] }}</h4> <!-- Drive Name -->
+
+      <p><strong>Company:</strong> {{ d[10] }}</p>
+      <p><strong>Job Title:</strong> {{ d[3] }}</p>
+      <p><strong>Description:</strong> {{ d[4] }}</p>
+      <p><strong>Eligibility:</strong> {{ d[5] }}</p>
+      <p><strong>Salary:</strong> ₹{{ d[6] }}</p>
+      <p><strong>Location:</strong> {{ d[7] }}</p>
+      <p><strong>Deadline:</strong> {{ d[8] }}</p>
+
+        <div class="d-flex justify-content-between mt-4">
+
+          {% if session.get("role") == "admin" %}
+
+            <a href="{{ url_for('admin') }}" class="btn btn-secondary">
+              Go Back
+            </a>
+
+          {% elif session.get("role") == "student" %}
+
+            <a href="{{ url_for('apply', drive_id=d[0]) }}" class="btn btn-success">
+              Apply
+            </a>
+
+            <a href="{{ url_for('company_drives', company_id=company_id) }}" 
+              class="btn btn-secondary">
+              Go Back
+            </a>
+
+          {% else %}
+
+            <a href="{{ url_for('company') }}" class="btn btn-secondary">
+              Go Back
+            </a>
+
+          {% endif %}
+
+        </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
