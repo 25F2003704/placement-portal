@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body style="background-color: #FFFDD0;">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-primary px-4">
+    <span class="navbar-brand fw-bold">Students' Dashboard</span>
+    <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+  </nav>
+
+  <div class="container mt-4">
+
+    <!-- Welcome -->
+    <div class="card p-3 mb-4 shadow-sm">
+      <div class="d-flex justify-content-between">
+        <h5>Welcome {{ student.name }}</h5>
+        
+        <div>
+          <a href="/edit_student" class="btn btn-sm btn-outline-primary">Edit Profile</a>
+          <a href="/student_history" class="btn btn-sm btn-outline-secondary">History</a>
+          <a href="/edit_student" class="btn btn-sm btn-outline-primary">upload resume</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Organizations -->
+    <div class="card p-3 mb-4 shadow-sm">
+      <h5 class="mb-3">Organizations</h5>
+
+      {% for c in companies %}
+      <div class="d-flex justify-content-between align-items-center border p-2 mb-2 rounded">
+          
+        <div>
+          <strong>{{ c[1] }}</strong> <!-- Company Name -->
+        </div>
+
+        <a href="/company_drives/{{ c[0] }}" class="btn btn-primary btn-sm">
+          View Details
+        </a>
+
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <!-- Applied Drives -->
+    <div class="card p-3 shadow-sm">
+      <h5 class="mb-3">Applied Drives</h5>
+
+      <table class="table table-bordered">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Drive Name</th>
+            <th>Company</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for a in applied_drives %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ a[2] }}</td> <!-- drive name -->
+            <td>{{ a[10] }}</td> <!-- company -->
+            <td>{{ a[11] }}</td> <!-- date -->
+            <td>
+                <a href="/drive_info/{{ a[0] }}" class="btn btn-primary btn-sm">
+                View Details
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+
+</body>
+</html>
